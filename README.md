@@ -25,14 +25,14 @@ envelopes. It is small enough to run on a spare Android phone.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/chats.png" width="230" alt="Your chats: Unread counts, and a name that fades while someone types"><br><b>Your chats</b><br><sub>Unread counts, and a name that fades while someone types</sub></td>
-    <td align="center" width="33%"><img src="docs/images/conversation.png" width="230" alt="Conversations: Photos and replies; tap a reply to jump to the original"><br><b>Conversations</b><br><sub>Photos and replies; tap a reply to jump to the original</sub></td>
-    <td align="center" width="33%"><img src="docs/images/covered.png" width="230" alt="Covered messages: Tap one to read it, and it covers itself again"><br><b>Covered messages</b><br><sub>Tap one to read it, and it covers itself again</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/chats.png" width="230" alt="Your chats: Unread counts, and names fade while typing"><br><b>Your chats</b><br><sub>Unread counts, and names fade while typing</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/conversation.png" width="230" alt="Conversations: Photos and replies; tap a reply to jump to the original"><br><b>Conversations</b><br><sub>Photos and replies; tap a reply to jump to the original</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/covered.png" width="230" alt="Covered messages: Tap one to read it, and it covers itself again"><br><b>Covered messages</b><br><sub>Tap one to read it, and it covers itself again</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="docs/images/times.png" width="230" alt="Message times: Long-press to see when it arrived and was read"><br><b>Message times</b><br><sub>Long-press to see when it arrived and was read</sub></td>
-    <td align="center" width="33%"><img src="docs/images/keyboard.png" width="230" alt="Built-in keyboard: Typing stays away from other keyboard apps"><br><b>Built-in keyboard</b><br><sub>Typing stays away from other keyboard apps</sub></td>
-    <td align="center" width="33%"><img src="docs/images/call.png" width="230" alt="Encrypted calls: Voice and video, directly between two phones"><br><b>Encrypted calls</b><br><sub>Voice and video, directly between two phones</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/times.png" width="230" alt="Message times: Long-press to see when it arrived and was read"><br><b>Message times</b><br><sub>Long-press to see when it arrived and was read</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/keyboard.png" width="230" alt="Built-in keyboard: Typing stays away from other keyboard apps"><br><b>Built-in keyboard</b><br><sub>Typing stays away from other keyboard apps</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/call.png" width="230" alt="Encrypted calls: Voice and video, directly between two phones"><br><b>Encrypted calls</b><br><sub>Voice and video, directly between two phones</sub></td>
   </tr>
 </table>
 
