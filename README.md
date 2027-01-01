@@ -24,19 +24,20 @@ envelopes. It is small enough to run on a spare Android phone.
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph A["Phone A"]
-        UI["Screens<br/>chat, calls, settings"] --> ENG["Vanish Engine<br/>keys, ratchet, verification"]
-        ENG --> DB[("Encrypted database<br/>Room + SQLCipher")]
-        ENG --> NET["Transport<br/>outbox, Socket.IO"]
-        CALL["Call engine<br/>WebRTC"] --> NET
+        UI["Screens"] --> ENG["Vanish Engine<br/>encrypts and verifies"]
+        UI --> CALL["Call engine<br/>WebRTC"]
+        ENG --> DB[("Encrypted<br/>database")]
+        ENG --> NET["Transport"]
+        CALL --> NET
     end
-    NET <-->|"sealed envelopes over HTTPS"| R["Relay<br/>Node.js, self-hosted"]
+    NET <-->|"sealed envelopes"| R["Relay<br/>self-hosted"]
     R <--> B["Phone B"]
-    R -.->|"optional wake-up, no content"| F["Firebase"]
-    F -.-> B
-    CALL <==>|"encrypted voice and video, direct"| B
+    CALL <==>|"direct encrypted call"| B
 ```
+
+When someone is offline, the relay can wake their phone through Firebase. That signal carries no message and no sender.
 
 | Part | What it does | Where |
 | --- | --- | --- |
