@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/call_root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/vanishCardColor">
+
+    <!-- The other person, full screen, once a video call is connected -->
+    <org.webrtc.SurfaceViewRenderer
+        android:id="@+id/remote_video_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Tap: show or hide the controls. Hold: flip the camera. -->
+    <View
+        android:id="@+id/view_gesture_layer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/scrim_top"
+        android:layout_width="0dp"
+        android:layout_height="190dp"
+        android:background="@drawable/bg_call_scrim_top"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/scrim_bottom"
+        android:layout_width="0dp"
+        android:layout_height="230dp"
+        android:background="@drawable/bg_call_scrim_bottom"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Everything that must stay clear of the status and navigation bars -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/call_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Voice calls, and video calls until they connect -->
+        <LinearLayout
+            android:id="@+id/ll_audio_avatar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="28dp"
+            app:layout_constraintBottom_toTopOf="@id/barrier_controls"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.55">
+
+            <com.example.vanish.call.CallAuraView
+                android:id="@+id/call_aura"
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/tv_peer_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/vanishOnSurfaceColor"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_call_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:textColor="@color/vanish_light_gray"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Encryption chip (opens the call details) and, in video, name and time -->
+        <LinearLayout
+            android:id="@+id/ll_top_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/btn_call_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_call_pill_black"
+                android:clickable="true"
+                android:contentDescription="Encrypted. Open call details"
+                android:drawablePadding="6dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="40dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="15dp"
+                android:text="Encrypted"
+                android:textColor="?attr/vanishOnSurfaceColor"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_video_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:maxWidth="180dp"
+                android:maxLines="1"
+                android:textColor="?attr/vanishOnSurfaceColor"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_video_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/vanish_light_gray"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierAllowsGoneWidgets="false"
+            app:barrierDirection="top"
+            app:constraint_referenced_ids="ll_incoming_controls,ll_active_controls" />
+
+        <!-- Someone is calling: decline or accept -->
+        <LinearLayout
+            android:id="@+id/ll_incoming_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="44dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageButton
+                android:id="@+id/btn_decline_call"
+                android:layout_width="82dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="0dp"
+                android:background="@drawable/bg_call_pill_black"
+                android:contentDescription="Decline"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_call_end_phone"
+                app:tint="#FF3B30" />
+
+            <ImageButton
+                android:id="@+id/btn_accept_call"
+                android:layout_width="82dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="72dp"
+                android:background="@drawable/bg_call_pill_black"
+                android:contentDescription="Accept"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_call_accept"
+                app:tint="#34C759" />
+        </LinearLayout>
+
+        <!-- White means on, dark means off. The camera button is only there in a video call. -->
+        <LinearLayout
+            android:id="@+id/ll_active_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_call_pill_black"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
+
+                <ImageButton
+                    android:id="@+id/btn_toggle_speaker"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_call_circle_white"
+                    android:contentDescription="Speaker"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_call_speaker_on"
+                    app:tint="#000000" />
+
+                <ImageButton
+                    android:id="@+id/btn_toggle_camera"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/bg_call_circle_white"
+                    android:contentDescription="Camera"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_call_video_on"
+                    app:tint="#000000" />
+
+                <ImageButton
+                    android:id="@+id/btn_toggle_mute"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/bg_call_circle_white"
+                    android:contentDescription="Mute"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_call_mic_on"
+                    app:tint="#000000" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_end_call"
+                android:layout_width="82dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="14dp"
+                android:background="@drawable/bg_call_pill_black"
+                android:contentDescription="End call"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_call_end_phone"
+                app:tint="#FF3B30" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Your own video: tap to make it larger or smaller, or move it anywhere -->
+    <com.example.vanish.call.MorphingPipContainer
+        android:id="@+id/pip_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.example.vanish.call.TextureViewRenderer
+            android:id="@+id/local_video_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="top|end" />
+    </com.example.vanish.call.MorphingPipContainer>
+
+    <!-- Call details -->
+    <FrameLayout
+        android:id="@+id/fl_profile_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/view_overlay_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:contentDescription="Close call details" />
+
+        <LinearLayout
+            android:id="@+id/ll_overlay_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="14dp"
+            android:background="@drawable/bg_call_card_black"
+            android:clickable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tv_four_emojis"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.14"
+                android:maxLines="1"
+                android:textColor="?attr/vanishOnSurfaceColor"
+                android:textSize="34sp" />
+
+            <TextView
+                android:id="@+id/tv_emoji_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/vanish_light_gray"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Quality"
+                        android:textColor="?attr/vanishOnSurfaceColor"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tv_quality_hud"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Shown once connected"
+                        android:textColor="@color/vanish_grey"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_quality_preset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_call_pill_white"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="44dp"
+                    android:paddingHorizontal="18dp"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

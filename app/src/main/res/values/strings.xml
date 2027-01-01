@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Vanish</string>
+    <string name="notification_picture">New message</string>
+    <string name="notification_caller">Caller</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="vanishSurfaceColor" format="color" />
+    <attr name="vanishIslandColor" format="color" />
+    <attr name="vanishCardColor" format="color" />
+    <attr name="vanishRaisedColor" format="color" />
+    <attr name="vanishPanelColor" format="color" />
+    <attr name="vanishSegmentColor" format="color" />
+    <attr name="vanishInsetColor" format="color" />
+    <attr name="vanishMineColor" format="color" />
+    <attr name="vanishAccentColor" format="color" />
+    <attr name="vanishOnSurfaceColor" format="color" />
+    <!-- The server bars at the top of the chat list -->
+    <attr name="vanishBarsTrackColor" format="color" />
+    <attr name="vanishBarsColor" format="color" />
+    <!-- The hue of the text with Force Read on. It is always dimmed, see ForceRead. -->
+    <attr name="vanishForceReadColor" format="color" />
+    <!-- The main button of a pop-up -->
+    <attr name="actionButtonColor" format="color" />
+</resources>

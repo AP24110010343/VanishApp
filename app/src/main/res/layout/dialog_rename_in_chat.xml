@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/vanishCardColor"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:text="Edit Contact Info"
+        android:textColor="@color/vanish_white"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <com.example.vanish.ui.VanishSecureEditText
+        android:id="@+id/et_contact_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_edit_text_black"
+        android:hint="Name"
+        android:padding="16dp"
+        android:textColor="@color/vanish_white"
+        android:textColorHint="@color/vanish_light_gray"
+        android:layout_marginBottom="12dp"/>
+
+    <com.example.vanish.ui.VanishSecureEditText
+        android:id="@+id/et_contact_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_edit_text_black"
+        android:hint="Device ID"
+        android:padding="16dp"
+        android:textColor="@color/vanish_white"
+        android:textColorHint="@color/vanish_light_gray" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_cancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Cancel"
+            android:textColor="?attr/colorPrimary" />
+
+        <Button
+            android:id="@+id/btn_rename"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_blue"
+            android:text="Update"
+            android:textColor="@color/vanish_white" />
+
+    </LinearLayout>
+
+</LinearLayout>

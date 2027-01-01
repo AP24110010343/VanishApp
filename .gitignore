@@ -1,0 +1,26 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+# Ignore Kotlin plugin data
+.kotlin
+
+# This computer only
+local.properties
+.idea
+.DS_Store
+
+# Private: Firebase setup, signing keys, and who uses the server
+google-services.json
+*.keystore
+*.jks
+vanish-server/data/
+*firebase-adminsdk*.json
+.env
+
+# Downloaded or generated
+node_modules
+*.apk
+vanish-server-update.zip

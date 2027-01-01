@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/vanishSurfaceColor">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:contentScrim="@android:color/transparent"
+            app:statusBarScrim="@android:color/transparent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+
+            <!-- Main Header (The "Island") -->
+            <RelativeLayout
+                android:id="@+id/dynamic_header"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_dynamic_island"
+                android:paddingHorizontal="20dp"
+                android:elevation="10dp"
+                app:layout_collapseMode="none">
+
+                <!-- Left Dot (Solid white circle, symmetrical with right dot) -->
+                <ImageView
+                    android:id="@+id/iv_header_left"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    android:src="@drawable/bg_circle_white" />
+
+                <!-- Swipe up or down: live server bars, then the names of the other chat lists -->
+                <com.example.vanish.ui.HeaderStackView
+                    android:id="@+id/header_stack"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:layout_toEndOf="@id/iv_header_left"
+                    android:layout_toStartOf="@id/iv_header_right">
+
+                    <com.example.vanish.ui.ServerMonitorGraphView
+                        android:id="@+id/view_server_monitor"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                </com.example.vanish.ui.HeaderStackView>
+
+                <!-- Right Dot (Control) -->
+                <View
+                    android:id="@+id/iv_header_right"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:background="@drawable/bg_circle_white" />
+
+            </RelativeLayout>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- The Vault (List) -->
+    <FrameLayout
+        android:id="@+id/main_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_main_content"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recent_chats"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="16dp"
+            android:clipToPadding="false"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/tv_vital_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="32dp"
+            android:text="Hold a chat and tap Move to Vital"
+            android:textColor="@color/vanish_grey"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <RelativeLayout
+            android:id="@+id/btn_empty_add_contact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="8dp"
+            android:background="@drawable/bg_recent_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:clipToOutline="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="22dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="17dp"
+            android:paddingBottom="17dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.01"
+                android:text="Add"
+                android:textColor="?attr/vanishOnSurfaceColor"
+                android:textSize="17sp"
+                android:fontFamily="sans-serif-medium"
+                app:fontFamily="sans-serif-medium" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:contentDescription="Add contact"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_contact_chevron_smooth" />
+
+        </RelativeLayout>
+
+    </FrameLayout>
+
+    <!-- Settings Panel -->
+    <include layout="@layout/view_settings_panel" />
+
+    <!-- Scrim View (Absolute Last to sit on top of everything) -->
+    <View
+        android:id="@+id/scrim_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- Contact search keyboard: full screen width, raised above the 16dp settings panel -->
+    <com.example.vanish.ui.VanishSecureKeyboardView
+        android:id="@+id/panel_secure_keyboard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:elevation="24dp"
+        android:visibility="gone" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="50dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp">
+
+    <ImageView
+        android:id="@+id/iv_status"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_status_icon"
+        android:importantForAccessibility="no"
+        android:padding="7dp" />
+
+    <TextView
+        android:id="@+id/tv_status_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:textColor="@color/vanish_white"
+        android:textSize="15sp"
+        tools:text="Delivered" />
+
+    <TextView
+        android:id="@+id/tv_status_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:maxLines="1"
+        android:textColor="#B4B8C2"
+        android:textSize="13sp"
+        tools:text="7:32 PM" />
+</LinearLayout>

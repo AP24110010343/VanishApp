@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#414141" />
+    <!-- 200px equivalent in dp is roughly 72dp-80dp depending on density, but let's go very rounded -->
+    <corners android:radius="80dp" />
+</shape>

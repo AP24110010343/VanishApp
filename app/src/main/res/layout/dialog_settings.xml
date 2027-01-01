@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:elevation="66dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="contact id"
+        android:textColor="@color/vanish_white"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Circular Slider Container -->
+    <com.example.vanish.ui.CircularSlider
+        android:id="@+id/circular_slider"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_marginBottom="40dp" />
+
+    <!-- Segmented Control -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_segmented_container"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:layout_marginBottom="40dp">
+
+        <TextView
+            android:id="@+id/btn_max_messages"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="max messages"
+            android:textColor="@color/vanish_white"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
+            android:background="@drawable/bg_segmented_item_selected"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btn_vanish_rate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="vanish rate"
+            android:textColor="@color/vanish_white"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
+            android:background="@android:color/transparent"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+    <!-- Settings Grid -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Ghost Mode Card (Swipeable/Paging) -->
+        <FrameLayout
+            android:id="@+id/ghost_card_container"
+            android:layout_width="0dp"
+            android:layout_height="180dp"
+            android:layout_weight="1.3"
+            android:layout_marginEnd="12dp">
+
+            <LinearLayout
+                android:id="@+id/ghost_mode_page_1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_card_black_rounded"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gost\nmode"
+                    android:textColor="@color/vanish_white"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:lineSpacingExtra="4dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/sw_hide_everywhere"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:thumbTint="@color/vanish_white"
+                    app:trackTint="#C5C5C5" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp">
+                    <View android:id="@+id/dot_1" android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/dot_white" android:layout_marginEnd="6dp" />
+                    <View android:id="@+id/dot_2" android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/dot_grey" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ghost_mode_page_2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_card_black_rounded"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_passkey"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Set Passkey"
+                    android:textColor="@color/vanish_white"
+                    android:textColorHint="@color/vanish_light_gray"
+                    android:background="@drawable/bg_edit_text_black"
+                    android:padding="12dp"
+                    android:textSize="16sp"
+                    android:inputType="textPassword"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="secret code to reveal"
+                    android:textColor="@color/vanish_grey"
+                    android:textSize="11sp"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Vertical Switches Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Force Privacy Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="86dp"
+                android:background="@drawable/bg_card_black_rounded"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Force\nPrivicy"
+                    android:textColor="@color/vanish_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.example.vanish.ui.VerticalVanishSwitch
+                    android:id="@+id/sw_force_privacy"
+                    android:layout_width="32dp"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <!-- Hide Recents Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="86dp"
+                android:background="@drawable/bg_card_black_rounded"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Hide\nrecente"
+                    android:textColor="@color/vanish_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.example.vanish.ui.VerticalVanishSwitch
+                    android:id="@+id/sw_hide_in_recents"
+                    android:layout_width="32dp"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_ok"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/bg_button_blue"
+        android:textColor="@color/vanish_white"
+        android:text="SYNC CHANGES"
+        app:cornerRadius="16dp"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+</LinearLayout>

@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        // SQLCipher Repositories for 16 KB compatible version (4.6.1+)
+        maven { url "https://www.zetetic.net/maven/" }
+        maven { url "https://www.zetetic.net/maven/release/" }
+    }
+}
+
+rootProject.name = "VanishApp"
+include(":app")

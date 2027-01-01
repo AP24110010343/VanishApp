@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ring draws itself, then the dot pops out of it -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_ring_opening">
+    <target android:name="ring" android:animation="@animator/ring_draw" />
+    <target android:name="dot" android:animation="@animator/ring_dot" />
+</animated-vector>

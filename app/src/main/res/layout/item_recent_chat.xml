@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/recent_chat_item_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_recent_item"
+    android:paddingStart="22dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="17dp"
+    android:paddingBottom="17dp"
+    android:layout_marginBottom="8dp"
+    android:transitionName="shared_element_container"
+    android:clickable="true"
+    android:focusable="true"
+    android:clipToOutline="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <com.example.vanish.ui.TypingNameView
+        android:id="@+id/tv_agent_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_toStartOf="@+id/trailing"
+        android:layout_marginEnd="12dp"
+        android:layout_centerVertical="true"
+        android:includeFontPadding="false"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:letterSpacing="0.01"
+        android:text="agent-1"
+        android:textColor="?attr/vanishOnSurfaceColor"
+        android:textSize="17sp"
+        android:fontFamily="sans-serif-medium"
+        app:fontFamily="sans-serif-medium" />
+
+    <FrameLayout
+        android:id="@+id/trailing"
+        android:layout_width="wrap_content"
+        android:layout_height="22dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true">
+
+        <ImageView
+            android:id="@+id/iv_trailing_chevron"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:contentDescription="Open chat"
+            android:src="@drawable/ic_contact_chevron_smooth" />
+
+        <!-- Shown instead of the arrow. Sized in dp, so the number always fits. -->
+        <TextView
+            android:id="@+id/tv_unread"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:minWidth="22dp"
+            android:background="@drawable/bg_unread_dot"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingHorizontal="6dp"
+            android:textColor="?attr/vanishOnSurfaceColor"
+            android:textSize="12dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</RelativeLayout>

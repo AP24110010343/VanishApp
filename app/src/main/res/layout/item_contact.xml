@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="22dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp"
+    android:background="@drawable/bg_item_contact">
+
+    <ImageView
+        android:id="@+id/iv_contact_status"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        android:contentDescription="Contact" />
+
+    <TextView
+        android:id="@+id/tv_contact_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:includeFontPadding="false"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:letterSpacing="0.01"
+        android:fontFamily="sans-serif-medium"
+        app:fontFamily="sans-serif-medium"
+        android:textColor="?attr/vanishOnSurfaceColor"
+        android:textSize="17sp"
+        android:gravity="start|center_vertical" />
+
+    <ImageView
+        android:id="@+id/iv_chevron_right"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Open contact"
+        android:src="@drawable/ic_contact_chevron_smooth" />
+
+    <CheckBox
+        android:id="@+id/cb_contact_select"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="12dp"
+        android:button="@null"
+        android:background="@drawable/bg_checkbox_ios"
+        android:visibility="gone" />
+
+</LinearLayout>

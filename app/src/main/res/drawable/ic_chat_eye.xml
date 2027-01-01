@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Soft, round eye -->
+    <path
+        android:pathData="M2.4,12.6C4.3,8.3 7.8,5.7 12,5.7S19.7,8.3 21.6,12.6C19.7,16.9 16.2,19.5 12,19.5S4.3,16.9 2.4,12.6Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Big pupil with a sparkle cut out of it -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,8.5A4.1,4.1 0,1 1,12 16.7A4.1,4.1 0,1 1,12 8.5ZM13.5,9.7A1.35,1.35 0,1 0,13.5 12.4A1.35,1.35 0,1 0,13.5 9.7Z" />
+</vector>

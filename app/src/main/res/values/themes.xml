@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Vanish" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vanish_blue</item>
+        <item name="colorPrimaryVariant">@color/vanish_blue</item>
+        <item name="colorOnPrimary">@color/vanish_white</item>
+        <item name="colorSecondary">@color/vanish_blue</item>
+        <item name="colorSecondaryVariant">@color/vanish_blue</item>
+        <item name="colorOnSecondary">@color/vanish_black</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="fontFamily">@font/roboto</item>
+        <item name="android:fontFamily">@font/roboto</item>
+        <item name="android:windowActivityTransitions">true</item>
+
+        <item name="android:windowBackground">?attr/vanishSurfaceColor</item>
+        <item name="actionButtonColor">#007AFF</item>
+
+        <!-- The colours every theme sets. This one is "Dark". -->
+        <item name="vanishSurfaceColor">#080808</item>
+        <item name="vanishIslandColor">#121212</item>
+        <item name="vanishCardColor">#1C1C1E</item>
+        <item name="vanishRaisedColor">#2B2C31</item>
+        <item name="vanishPanelColor">#414141</item>
+        <item name="vanishSegmentColor">#48484A</item>
+        <item name="vanishInsetColor">#000000</item>
+        <item name="vanishMineColor">#2A3350</item>
+        <item name="vanishAccentColor">#007AFF</item>
+        <item name="vanishOnSurfaceColor">#FFFFFF</item>
+        <item name="vanishBarsTrackColor">#3E4247</item>
+        <item name="vanishBarsColor">#050607</item>
+        <item name="vanishForceReadColor">#3DDC84</item>
+    </style>
+
+    <!-- What all other themes share -->
+    <style name="Theme.Vanish.Other" parent="Theme.Vanish">
+        <item name="colorPrimary">?attr/vanishAccentColor</item>
+        <item name="colorOnPrimary">?attr/vanishSurfaceColor</item>
+        <item name="actionButtonColor">?attr/vanishMineColor</item>
+        <!-- Pop-ups made by Android itself -->
+        <item name="colorSurface">?attr/vanishCardColor</item>
+        <item name="colorSurfaceContainerHigh">?attr/vanishCardColor</item>
+        <item name="colorOnSurface">?attr/vanishOnSurfaceColor</item>
+        <item name="android:statusBarColor">?attr/vanishSurfaceColor</item>
+    </style>
+
+    <!-- Pure black -->
+    <style name="Theme.Vanish.Deep" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#000000</item>
+        <item name="vanishIslandColor">#0A0A0B</item>
+        <item name="vanishCardColor">#0E0E10</item>
+        <item name="vanishRaisedColor">#1E1F23</item>
+        <item name="vanishPanelColor">#26272B</item>
+        <item name="vanishSegmentColor">#2E2F34</item>
+        <item name="vanishInsetColor">#000000</item>
+        <item name="vanishMineColor">#232B45</item>
+        <item name="vanishAccentColor">#3D7BFF</item>
+        <item name="vanishOnSurfaceColor">#FFFFFF</item>
+        <item name="vanishBarsTrackColor">#34373C</item>
+        <item name="vanishBarsColor">#030304</item>
+        <item name="vanishForceReadColor">#FF9F2E</item>
+    </style>
+
+    <!-- Deep blue with red -->
+    <style name="Theme.Vanish.Vibrating" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#060A1E</item>
+        <item name="vanishIslandColor">#0B1130</item>
+        <item name="vanishCardColor">#101840</item>
+        <item name="vanishRaisedColor">#1C2656</item>
+        <item name="vanishPanelColor">#26326B</item>
+        <item name="vanishSegmentColor">#303D7A</item>
+        <item name="vanishInsetColor">#070B22</item>
+        <item name="vanishMineColor">#5A1A2C</item>
+        <item name="vanishAccentColor">#E5484D</item>
+        <item name="vanishOnSurfaceColor">#F3F4FF</item>
+        <item name="vanishBarsTrackColor">#35458C</item>
+        <item name="vanishBarsColor">#060A1E</item>
+        <item name="vanishForceReadColor">#22D3A6</item>
+    </style>
+
+    <!-- Soft grey with a hint of yellow -->
+    <style name="Theme.Vanish.LowContrast" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#1B1B19</item>
+        <item name="vanishIslandColor">#232320</item>
+        <item name="vanishCardColor">#2A2A27</item>
+        <item name="vanishRaisedColor">#383733</item>
+        <item name="vanishPanelColor">#3E3D38</item>
+        <item name="vanishSegmentColor">#4A4943</item>
+        <item name="vanishInsetColor">#1E1E1B</item>
+        <item name="vanishMineColor">#4A4426</item>
+        <item name="vanishAccentColor">#B8A24A</item>
+        <item name="vanishOnSurfaceColor">#D9D5BE</item>
+        <item name="vanishBarsTrackColor">#5E5B45</item>
+        <item name="vanishBarsColor">#141410</item>
+        <item name="vanishForceReadColor">#5AA0FF</item>
+    </style>
+
+    <!-- Dark red with green -->
+    <style name="Theme.Vanish.Colorblind" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#120405</item>
+        <item name="vanishIslandColor">#1C0709</item>
+        <item name="vanishCardColor">#260B0E</item>
+        <item name="vanishRaisedColor">#3B1519</item>
+        <item name="vanishPanelColor">#45191E</item>
+        <item name="vanishSegmentColor">#521F25</item>
+        <item name="vanishInsetColor">#160506</item>
+        <item name="vanishMineColor">#123A22</item>
+        <item name="vanishAccentColor">#2F9E55</item>
+        <item name="vanishOnSurfaceColor">#FFF1F0</item>
+        <item name="vanishBarsTrackColor">#1F5A33</item>
+        <item name="vanishBarsColor">#04140A</item>
+        <item name="vanishForceReadColor">#FFB020</item>
+    </style>
+
+    <!-- Dark teal with cyan -->
+    <style name="Theme.Vanish.Neon" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#030D0D</item>
+        <item name="vanishIslandColor">#061616</item>
+        <item name="vanishCardColor">#0A1F1F</item>
+        <item name="vanishRaisedColor">#123232</item>
+        <item name="vanishPanelColor">#183D3D</item>
+        <item name="vanishSegmentColor">#1F4A4A</item>
+        <item name="vanishInsetColor">#031010</item>
+        <item name="vanishMineColor">#0E4A3A</item>
+        <item name="vanishAccentColor">#00BFAE</item>
+        <item name="vanishOnSurfaceColor">#D9FFF8</item>
+        <item name="vanishBarsTrackColor">#14665C</item>
+        <item name="vanishBarsColor">#021210</item>
+        <item name="vanishForceReadColor">#FF7FA8</item>
+    </style>
+
+    <!-- Dusk blue with dusty pink -->
+    <style name="Theme.Vanish.Pastel" parent="Theme.Vanish.Other">
+        <item name="vanishSurfaceColor">#131822</item>
+        <item name="vanishIslandColor">#19202D</item>
+        <item name="vanishCardColor">#202939</item>
+        <item name="vanishRaisedColor">#2E3A4F</item>
+        <item name="vanishPanelColor">#364459</item>
+        <item name="vanishSegmentColor">#41516A</item>
+        <item name="vanishInsetColor">#151C28</item>
+        <item name="vanishMineColor">#553349</item>
+        <item name="vanishAccentColor">#D77FA1</item>
+        <item name="vanishOnSurfaceColor">#FBEFF4</item>
+        <item name="vanishBarsTrackColor">#704A63</item>
+        <item name="vanishBarsColor">#180D14</item>
+        <item name="vanishForceReadColor">#7BE08C</item>
+    </style>
+
+    <style name="Theme.Vanish.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_ring_opening</item>
+        <item name="postSplashScreenTheme">@style/Theme.Vanish.Opening</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- The opening page is white in every theme -->
+    <style name="Theme.Vanish.Opening" parent="Theme.Vanish">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+
+    <!-- The blurred page with a message's delivered and read times -->
+    <style name="MessageInfoDialog" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
