@@ -19,18 +19,25 @@ envelopes. It is small enough to run on a spare Android phone.
 - **Calls:** peer-to-peer voice and video over WebRTC
 - **Adding people:** by ID, one-time invite, or *Light Touch*, which pairs two phones using screen light and camera
 - **Privacy on screen:** covered messages, private notifications, a built-in keyboard, and protection against overlays
+- **Force Read:** a pattern behind the text makes messages hard to read from the side or to photograph
+- **Per-chat control:** messages that delete themselves, a message limit, and hidden chats with a passkey
 - **Guard:** asks for the fingerprint again when the way the phone is used looks unfamiliar
 
 ## Screens
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><img src="docs/images/chats.png" width="230" alt="Your chats: Unread counts, and names fade while typing"><br><b>Your chats</b><br><sub>Unread counts, and names fade while typing</sub></td>
-    <td align="center" valign="top" width="33%"><img src="docs/images/conversation.png" width="230" alt="Conversations: Photos and replies; tap a reply to jump to the original"><br><b>Conversations</b><br><sub>Photos and replies; tap a reply to jump to the original</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/chat-settings.png" width="230" alt="Chat settings: Vanish timer, message limit, Guard and Ghost mode per chat"><br><b>Chat settings</b><br><sub>Vanish timer, message limit, Guard and Ghost mode per chat</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/force-read.png" width="230" alt="Force Read: Hard to read from the side or in a photo"><br><b>Force Read</b><br><sub>Hard to read from the side or in a photo</sub></td>
     <td align="center" valign="top" width="33%"><img src="docs/images/covered.png" width="230" alt="Covered messages: Tap one to read it, and it covers itself again"><br><b>Covered messages</b><br><sub>Tap one to read it, and it covers itself again</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="33%"><img src="docs/images/times.png" width="230" alt="Message times: Long-press to see when it arrived and was read"><br><b>Message times</b><br><sub>Long-press to see when it arrived and was read</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/random-words.png" width="230" alt="Random words: Hides a message behind a harmless word"><br><b>Random words</b><br><sub>Hides a message behind a harmless word</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/settings.png" width="230" alt="Themes and privacy: Seven themes, App Lock and screenshot blocking"><br><b>Themes and privacy</b><br><sub>Seven themes, App Lock and screenshot blocking</sub></td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/light-touch.png" width="230" alt="Light Touch: Pairs two phones with screen light and camera"><br><b>Light Touch</b><br><sub>Pairs two phones with screen light and camera</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/images/invite.png" width="230" alt="One-time invites: Expire by themselves and can have a PIN"><br><b>One-time invites</b><br><sub>Expire by themselves and can have a PIN</sub></td>
     <td align="center" valign="top" width="33%"><img src="docs/images/keyboard.png" width="230" alt="Built-in keyboard: Typing stays away from other keyboard apps"><br><b>Built-in keyboard</b><br><sub>Typing stays away from other keyboard apps</sub></td>
     <td align="center" valign="top" width="33%"><img src="docs/images/call.png" width="230" alt="Encrypted calls: Voice and video, directly between two phones"><br><b>Encrypted calls</b><br><sub>Voice and video, directly between two phones</sub></td>
   </tr>
